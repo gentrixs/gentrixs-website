@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import "./styles/site.css";
+@import "./styles/services.css";
+@import "./styles/work.css";
+@import "./styles/contact.css";
+@import "./styles/about.css";
+@import "./styles/talk.css";
+
+/* Brand tokens. Use them as Tailwind utilities on new pages:
+   bg-ink, text-bone, bg-plate, text-plate-ink, font-display, font-body, font-mono, ease-studio */
+@theme {
+  --color-ink: #040508;
+  --color-bone: #d8d8d8;
+  --color-plate: #d5d5d5;
+  --color-plate-ink: #0a0b0d;
+  --color-mute: #7c7d81;
+
+  --font-display: "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --ease-studio: cubic-bezier(.16, 1, .3, 1);
+  --breakpoint-desk: 900px;
+}
+
+/* Runtime variables the studio CSS reads (they flip inside .light sections). */
+@layer base {
+  :root {
+    color-scheme: dark;
+    --ink: var(--color-ink);
+    --bone: var(--color-bone);
+    --plate: var(--color-plate);
+    --plate-ink: var(--color-plate-ink);
+    --fg: var(--bone);
+    --bg: var(--ink);
+    --mut: var(--color-mute);
+    --ln: rgba(216, 216, 216, .14);
+    --f-display: var(--font-display);
+    --f-body: var(--font-body);
+    --f-mono: var(--font-mono);
+    --gut: clamp(18px, 2.6vw, 48px);
+    --ease: var(--ease-studio);
+  }
+}
+

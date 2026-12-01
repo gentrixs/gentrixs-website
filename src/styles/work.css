@@ -1,0 +1,92 @@
+/* Work page. Prefix wk-. Shared pieces (.line, .ulink, .shot, .contact, .sample) come from site.css. */
+@layer components {
+.wk-stage{position:relative;background:var(--ink);color:var(--bone)}
+.wk-bg{position:sticky;top:0;height:100svh;z-index:0;pointer-events:none}
+.wk-bg canvas{width:100%;height:100%;display:block}
+.wk-body{position:relative;z-index:1;margin-top:-100svh}
+.wk-stage section{background:transparent}
+
+/* hero */
+.wk-hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:90px var(--gut) 40px}
+.wk-hero h1{font-size:clamp(40px,4.4vw,86px);line-height:.92}
+.wk-sub{max-width:34ch;margin:16px auto 0;color:var(--mut);font-size:14px}
+.wk-mark{position:relative;width:clamp(260px,40vw,640px);aspect-ratio:8742/2053;margin:0 auto clamp(30px,6vh,64px)}
+.wk-3d{position:absolute;inset:-90% -22%;pointer-events:none}
+.wk-3d canvas{display:block}
+.wk-flat{position:absolute;inset:0;width:100%;height:100%}
+
+/* list */
+.wk-list{padding:4vh 0 18vh;display:flex;flex-direction:column}
+.wk-item{width:min(41vw,860px);position:relative}
+.wk-item+.wk-item{margin-top:8vh}
+.wk-item.wk-tuck{margin-top:-16vh}
+.wk-l{margin-left:2vw}
+.wk-c{margin-left:27vw}
+.wk-r{margin-left:auto;margin-right:2vw}
+.wk-media{display:block;position:relative;border-radius:6px;transform-style:preserve-3d;will-change:transform}
+.wk-media .shot{width:100%;border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.wk-media .sample{position:absolute;right:10px;top:10px;z-index:2}
+.wk-info{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:end;padding-top:16px}
+.wk-info h2{grid-column:1/-1;font-size:clamp(18px,1.35vw,26px);letter-spacing:-.04em;line-height:1.1;margin-bottom:6px}
+.wk-info p{max-width:40ch;color:var(--mut);font-size:13px;line-height:1.45}
+.wk-info .ulink{white-space:nowrap}
+
+/* focus: the card in the middle of the screen is lit, the rest step back */
+.js .wk-item{transition:opacity .7s var(--ease),filter .7s var(--ease)}
+.js .wk-item:not(.is-focus){opacity:.38;filter:saturate(.4)}
+
+@media (max-width:899px){
+  .wk-hero{padding-top:80px}
+  .wk-list{padding:2vh var(--gut) 12vh;gap:64px}
+  .wk-item,.wk-l,.wk-c,.wk-r{width:100%;margin:0}
+  .wk-item+.wk-item,.wk-item.wk-tuck{margin-top:0}
+  .wk-info{grid-template-columns:1fr;row-gap:14px}
+}
+}
+
+/* ---------- case study (/work/:slug) ---------- */
+@layer components {
+.wd{display:grid;grid-template-columns:34.4vw 1fr;background:#151515;color:var(--bone);min-height:100svh}
+.wd-panel{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;padding:104px 38px 34px clamp(24px,2.6vw,40px);overflow:hidden}
+.wd-back,.wd-foot a,.wd-tablist button{font-family:var(--f-display);font-size:15px;letter-spacing:-.02em;text-transform:uppercase}
+.wd-back{display:block;padding-bottom:16px;border-bottom:1px solid rgba(216,216,216,.18)}
+.wd-head{margin-top:clamp(28px,6vh,52px)}
+.wd-head h1{font-size:clamp(26px,2.25vw,40px);letter-spacing:-.05em;line-height:1}
+.wd-tag{margin-top:12px;max-width:31ch;color:var(--mut);font-size:clamp(14px,1vw,17px);line-height:1.2}
+.wd-head .sample{display:inline-block;margin-top:14px}
+.wd-services{list-style:none;margin:clamp(24px,5vh,46px) 0 0;padding:0;font-size:14px;line-height:1.3}
+.wd-tabs{margin-top:auto;padding-top:24px}
+.wd-tablist{display:flex;flex-wrap:wrap;gap:6px 30px}
+.wd-tablist button{color:var(--mut);padding:0 0 6px;border-bottom:2px solid transparent;transition:color .3s,border-color .3s}
+.wd-tablist button[aria-selected="true"]{color:var(--bone);border-color:var(--bone)}
+.wd-tablist button:hover{color:var(--bone)}
+.wd-body{margin-top:20px;min-height:9.5em;font-size:clamp(14px,1vw,16.5px);line-height:1.25;letter-spacing:-.01em;max-width:44ch}
+.wd-body ul{margin:0;padding:0;list-style:none}
+.wd-body li{padding:7px 0;border-bottom:1px solid rgba(216,216,216,.12)}
+.wd-foot{margin-top:clamp(26px,7vh,80px);display:flex;justify-content:space-between;padding-top:14px;border-top:1px solid rgba(216,216,216,.18)}
+
+.wd-gallery{min-width:0;background:var(--ink)}
+.wd-media{position:relative;margin:0;height:100svh;overflow:hidden;display:grid;place-items:center}
+.wd-bgfill{position:absolute;inset:-8% 0;background:
+  radial-gradient(70% 60% at 30% 20%,hsl(var(--h) 30% 78%),transparent 70%),
+  radial-gradient(60% 50% at 80% 90%,hsl(calc(var(--h) + 30) 45% 40%),transparent 70%),
+  linear-gradient(180deg,hsl(var(--h) 18% 70%),hsl(calc(var(--h) + 20) 30% 32%))}
+.wd-shot{position:relative;width:min(78%,1100px);border-radius:10px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.35)}
+.wd-shot .shot{width:100%}
+.wd-media .slot-tag{z-index:2}
+.wd-next{display:flex;flex-direction:column;gap:14px;justify-content:center;align-items:flex-start;min-height:60svh;padding:0 8%}
+.wd-next b{font-family:var(--f-display);font-weight:500;font-size:clamp(40px,6vw,110px);letter-spacing:-.06em;line-height:.9;transition:transform .6s var(--ease)}
+.wd-next:hover b{transform:translateX(16px)}
+
+@media (max-width:899px){
+  .wd{grid-template-columns:1fr}
+  .wd-panel{position:relative;height:auto;padding:92px var(--gut) 36px}
+  .wd-tabs{margin-top:36px}
+  .wd-tablist{gap:6px 18px}
+  .wd-tablist button{font-size:13px}
+  .wd-body{min-height:0}
+  .wd-media{height:auto;aspect-ratio:4/5}
+  .wd-shot{width:88%}
+  .wd-next{min-height:40svh}
+}
+}

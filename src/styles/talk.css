@@ -1,0 +1,60 @@
+/* "Let's talk" full-screen panel. Prefix tk-. The form reuses the ct- form classes from contact.css, restyled light here. */
+@layer components {
+.tk{position:fixed;inset:0;z-index:96;display:grid;grid-template-columns:minmax(0,1fr) min(47vw,640px);background:#0b0c0f;color:var(--bone);clip-path:inset(100% 0 0 0);visibility:hidden;transition:clip-path .8s var(--ease),visibility 0s .8s}
+.talk-open .tk{clip-path:inset(0);visibility:visible;transition:clip-path .9s var(--ease)}
+
+/* dark side */
+.tk-side{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(96px,14vh,130px) clamp(22px,4vw,72px) clamp(22px,4vh,40px) var(--gut);overflow:hidden;min-height:0}
+.tk-side-bg{position:absolute;inset:0;display:flex;flex-direction:column;pointer-events:none}
+.tk-side-bg i{flex:1;background:linear-gradient(90deg,#0b0c0f,#141722 140%);transform-origin:50% 100%}
+.tk-side-bg i:nth-child(odd){background:linear-gradient(90deg,#0d0e12,#171a26 140%)}
+.tk-side>*:not(.tk-side-bg){position:relative}
+.tk-title{font-family:var(--f-display);font-size:clamp(46px,6.1vw,116px);letter-spacing:-.06em;line-height:.9;max-width:9.5em;text-wrap:balance}
+.tk-title .ch{display:inline-block}
+.tk-word{display:inline-block;color:#8f9299;white-space:nowrap}
+.tk-sub{margin-top:clamp(16px,3vh,28px);max-width:36ch;font-size:14px;line-height:1.3;color:#a4a6ab}
+.tk-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:end}
+.tk-facts{list-style:none;margin:0;padding:0;max-width:440px}
+.tk-facts li{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--ln);font-size:13px}
+.tk-facts li:last-child{border-bottom:1px solid var(--ln)}
+.tk-facts .cap{color:var(--mut)}
+.tk-facts em{font-style:normal;font-family:var(--f-mono);font-size:11px;letter-spacing:.04em;color:var(--mut)}
+.tk-mark{width:clamp(120px,13vw,220px);aspect-ratio:8742/2053;--sl:1.5px;background:repeating-linear-gradient(180deg,rgba(216,216,216,.4) 0 var(--sl),transparent var(--sl) 4px);-webkit-mask:var(--wordmark-mask) center/contain no-repeat;mask:var(--wordmark-mask) center/contain no-repeat}
+
+/* light side: the form */
+.tk-panel{position:relative;display:flex;flex-direction:column;background:linear-gradient(180deg,#f3f3f4,#e6e6e8);color:var(--plate-ink);padding:clamp(84px,12vh,110px) clamp(22px,3.4vw,56px) clamp(24px,4vh,40px);overflow-y:auto;overscroll-behavior:contain;min-height:0}
+.tk-panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.tk-panel-head .cap{color:#4b4d52}
+.tk-close{display:none;width:30px;height:30px;border:1px solid #b9babd;border-radius:50%;font-size:16px;line-height:1;color:#2a2c31}
+.tk-panel .ct-form{width:100%;grid-template-columns:1fr;gap:12px}
+.tk-panel .ct-form input,.tk-panel .ct-form select,.tk-panel .ct-form textarea{background:#fff;border-color:#d6d6d9;border-radius:8px;color:#1c1d20;padding:13px 15px}
+.tk-panel .ct-form textarea{min-height:104px}
+.tk-panel .ct-form input::placeholder,.tk-panel .ct-form textarea::placeholder,.tk-panel .ct-form select.empty{color:#8a8c91}
+.tk-panel .ct-form input:focus,.tk-panel .ct-form select:focus,.tk-panel .ct-form textarea:focus{border-color:#2a2c31;background:#fff}
+.tk-panel .ct-form [aria-invalid="true"]{border-color:#b85c5c}
+.tk-panel .ct-select::after{color:#2a2c31;top:14px}
+.tk-panel .ct-err{color:#a34a4a}
+.tk-panel .ct-actions{margin-top:10px}
+.tk-panel .ct-actions .ulink{width:100%;color:#1c1d20}
+.tk-panel .ct-status{color:#3d6b47;text-align:left}
+.tk-panel .ct-status.bad{color:#a34a4a}
+.tk-panel .ct-or{width:100%;margin:clamp(14px,3vh,30px) 0;color:#7b7d82}
+.tk-panel .ct-or::before,.tk-panel .ct-or::after{background:#cfcfd2}
+.tk-panel .ct-book{width:100%;border-color:#2a2c31;background:#e2e2e0;color:#1c1d20;border-radius:8px;padding:14px 18px}
+.tk-panel .ct-book:hover{background:#1c1d20;color:#f1f1f2}
+.tk-panel .ct-alt{text-align:center;margin-top:clamp(18px,4vh,34px);color:#6b6d72}
+.tk-panel .ct-alt a{color:#1c1d20}
+
+@media (max-height:760px) and (min-width:900px){
+  .tk-panel .ct-form{gap:9px}
+  .tk-panel .ct-form input,.tk-panel .ct-form select,.tk-panel .ct-form textarea{padding:10px 14px}
+  .tk-panel .ct-form textarea{min-height:74px}
+}
+@media (max-width:899px){
+  .tk{display:block;overflow-y:auto;overscroll-behavior:contain}
+  .tk-side{padding:96px var(--gut) 26px;gap:18px}
+  .tk-title{font-size:clamp(40px,12.5vw,64px)}
+  .tk-foot{display:none}
+  .tk-panel{overflow:visible;padding:26px var(--gut) 34px;border-radius:18px 18px 0 0}
+}
+}

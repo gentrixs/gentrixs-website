@@ -1,0 +1,107 @@
+/* Services page. New styles only; shared pieces (.cap, .ulink, .line, .mq, .blinds, .shot, .contact) come from site.css. */
+@layer components {
+/* ---------- dark stage: hero + statement + marquee over one sticky orbit ---------- */
+.sv-stage{position:relative;background:var(--ink);color:var(--bone)}
+.sv-bg{position:sticky;top:0;height:100svh;overflow:hidden;z-index:0}
+.sv-bg canvas{width:100%;height:100%;display:block}
+.sv-body{position:relative;z-index:1;margin-top:-100svh}
+.sv-stage section{background:transparent}
+
+.sv-hero{min-height:100svh;display:grid;grid-template-rows:1fr auto;justify-items:center;text-align:center;padding:96px var(--gut) 34px}
+.sv-hero-mid{align-self:center}
+.sv-hero .cap{margin-bottom:14px}
+.sv-hero h1{font-size:clamp(40px,4.9vw,98px);line-height:.9}
+.sv-list{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 14px;max-width:560px;color:var(--mut)}
+
+.sv-state{min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;padding:14vh var(--gut)}
+.sv-big{font-family:var(--f-display);font-size:clamp(30px,4.4vw,88px);letter-spacing:-.06em;line-height:.98;max-width:16em;text-wrap:balance}
+.sv-state .links{justify-content:center;margin-top:clamp(28px,5vh,52px)}
+
+.sv-mq{display:grid;align-content:center;justify-items:center;text-align:center;padding:32svh 0 6svh}
+.sv-stage + .blinds{height:46vh}
+.sv-mq .mq{width:100%;margin:0 0 clamp(22px,4vh,44px)}
+
+/* ---------- service rows: sticky media left, copy right ---------- */
+.sv-rows{position:relative;background:var(--plate);color:var(--plate-ink)}
+.sv-row{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--plate)}
+.sv-media{position:sticky;top:0;align-self:start;height:100svh;overflow:hidden;background:var(--plate);color:var(--plate-ink)}
+.sv-media.ink{background:var(--ink);color:var(--bone)}
+.sv-media-in{height:100%;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:0 var(--gut)}
+.sv-media .cap{max-width:24ch}
+.sv-media .shot{width:min(34vw,62vh)}
+.sv-copy{border-left:1px solid var(--ln);padding:30svh var(--gut) 46svh 8.5vw}
+.sv-row:first-child .sv-copy::before{content:"+";position:absolute;left:50%;top:14px;transform:translateX(-50%);font-family:var(--f-mono);font-size:12px;color:var(--mut)}
+.sv-copy h2{font-size:clamp(22px,1.9vw,36px);letter-spacing:-.04em;line-height:1;margin-bottom:14px}
+.sv-copy>p{max-width:36ch;color:var(--mut);font-size:14px}
+.sv-caps{margin:clamp(40px,9vh,84px) 0 0;max-width:340px}
+.sv-caps ul{margin:0;padding:0;list-style:none}
+.sv-caps-h{color:var(--mut);opacity:.75;margin-bottom:18px}
+.sv-caps li{position:relative;padding:11px 0 12px;font-size:14px;letter-spacing:-.01em}
+.sv-caps li i{position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;opacity:.55;transform-origin:0 50%}
+.sv-caps li:last-child i{display:none}
+
+/* ---------- closing ---------- */
+.sv-cta h2{max-width:14em}
+.sv-cta .links{margin-top:6px}
+
+@media (max-width:899px){
+  .sv-hero{padding-top:84px}
+  .sv-row{grid-template-columns:1fr}
+  .sv-media{position:relative;height:auto;padding:64px 0 56px}
+  .sv-media .shot{width:min(78vw,420px)}
+  .sv-copy{border-left:0;padding:44px var(--gut) 76px}
+  .sv-row:first-child .sv-copy::before{display:none}
+  .sv-copy h2{font-size:26px}
+  .sv-caps{margin-top:36px;max-width:none}
+  .sv-mq{padding:26svh 0 4svh}
+}
+}
+
+@layer components {
+/* ---------- tech stack ---------- */
+.sv-tech{padding:16vh var(--gut) 14vh}
+.sv-tech h2,.sv-how h2{font-size:clamp(40px,4.9vw,98px)}
+.sv-tech-head{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:end;margin-bottom:clamp(36px,8vh,90px)}
+.sv-tech-head p{max-width:34ch;color:var(--mut);justify-self:end}
+.sv-tech-row{display:grid;grid-template-columns:minmax(150px,1fr) 3fr;gap:16px;align-items:start;border-top:1px solid var(--ln);padding:22px 0}
+.sv-tech-row:last-child{border-bottom:1px solid var(--ln)}
+.sv-tech-row>.cap{color:var(--mut);padding-top:4px}
+.sv-tech-items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.sv-chip{display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:104px;padding:14px 16px 16px;border:1px solid var(--ln);border-radius:6px;font-family:var(--f-display);font-size:clamp(18px,1.6vw,28px);letter-spacing:-.04em;line-height:1;transition:background .45s var(--ease),color .45s var(--ease)}
+.sv-chip small{font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;color:var(--mut);transition:color .45s}
+@media (hover:hover){.sv-chip:hover{background:var(--bone);color:var(--ink)}.sv-chip:hover small{color:var(--ink)}}
+
+/* ---------- how we work ---------- */
+.sv-how{padding:14vh 0 12vh;overflow:hidden}
+.sv-how-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:0 var(--gut);margin-bottom:clamp(28px,7vh,80px)}
+.sv-how-head h2{margin-bottom:12px}
+.sv-how-count{display:none;font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;color:var(--mut)}
+.sv-how-count b{color:var(--fg);font-weight:500}
+.sv-how-track{display:grid;grid-template-columns:repeat(2,1fr);gap:48px 24px;padding:0 var(--gut)}
+.sv-step .num{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;color:var(--mut)}
+.sv-step h3{font-size:clamp(44px,6vw,110px);letter-spacing:-.07em;line-height:.86;margin:12px 0 22px}
+.sv-step p{max-width:38ch}
+.sv-step ul{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sv-step li{border:1px solid var(--ln);border-radius:99px;padding:5px 12px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+.sv-how-bar{display:none;position:relative;height:1px;margin:clamp(28px,7vh,72px) var(--gut) 0;background:var(--ln)}
+.sv-how-bar i{position:absolute;inset:0;background:currentColor;transform-origin:0 50%}
+/* scroll-driven version */
+.js .sv-how{min-height:100svh;padding:0;display:flex;flex-direction:column;justify-content:center}
+.js .sv-how-count,.js .sv-how-bar{display:block}
+.js .sv-how-track{display:flex;gap:0;will-change:transform}
+.js .sv-step{flex:none;width:62vw;padding-right:8vw;opacity:.16;transition:opacity .5s}
+.js .sv-step.on{opacity:1}
+.js .sv-step h3{font-size:clamp(64px,9.6vw,190px);margin:14px 0 30px}
+
+@media (max-width:899px){
+  .sv-tech{padding:11vh var(--gut) 10vh}
+  .sv-tech-head{grid-template-columns:1fr}
+  .sv-tech-head p{justify-self:start}
+  .sv-tech-row{grid-template-columns:1fr;gap:14px}
+  .sv-tech-items{grid-template-columns:repeat(2,1fr)}
+  .sv-chip{min-height:84px;font-size:19px;gap:18px}
+  .sv-how-track{grid-template-columns:1fr}
+  .js .sv-step{width:86vw;padding-right:10vw}
+  .js .sv-step h3{font-size:13.2vw;margin:12px 0 22px}
+}
+}
