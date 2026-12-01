@@ -34,7 +34,7 @@ export function Menu() {
         ))}
       </ul>
       <div className="menu-foot cap mut">
-        <span>{contact.email}</span><span>Coimbatore, India</span><span>LinkedIn · X · YouTube</span>
+        <span>{contact.email}</span><span>India</span><span>LinkedIn · X · YouTube</span>
       </div>
     </div>
   )

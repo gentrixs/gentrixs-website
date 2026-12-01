@@ -31,9 +31,10 @@ export function Facts() {
           </div>
         ) : (
           <div className="fcard" key={f.caption}>
-            <Placeholder hue={f.hue} label="Placeholder image" />
-            <span className="cap" style={f.caption === 'Markets' ? { alignSelf: 'flex-end' } : undefined}>{f.caption}</span>
-            <div className="row">
+            {f.src
+              ? <img src={f.src} alt="" className="ph" style={{ objectFit: 'cover', width: '100%', height: '100%' }} />
+              : <Placeholder hue={f.hue} label="Placeholder image" />}
+            <div className="row" style={{ marginTop: 'auto' }}>
               <span className="cap" style={{ maxWidth: '14ch', opacity: 0.8 }}>{f.note}</span>
               <b>{f.value}{f.suffix && <sup>{f.suffix}</sup>}</b>
             </div>

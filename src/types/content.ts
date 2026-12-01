@@ -10,6 +10,7 @@ export type Fact = {
   suffix?: string
   note: string
   hue?: number // placeholder colour until the real image arrives
+  src?: string // real image path
 }
 
 export type Product = {

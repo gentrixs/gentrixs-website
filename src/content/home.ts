@@ -1,6 +1,8 @@
 /* All Home page copy in one place. Placeholder text is marked; replace it here (or load it from
    the backend later through src/lib/api.ts) without touching the components. */
 import type { ContactInfo, Fact, NavItem, Product, Service, Step, Testimonial } from '../types/content'
+import aiExperienceImg from '../assets/home/ai-experience.jpg'
+import studiosWorkedWithImg from '../assets/home/studios-worked-with.jpg'
 
 export const homeMeta = {
   title: 'Gentrixs · AI agents, micro SaaS and automation',
@@ -24,7 +26,7 @@ export const contact: ContactInfo = {
 
 export const hero = {
   lines: ['Agents built to', 'do real work.'],
-  established: ['Est. 2026', 'Coimbatore, India'],
+  established: ['Est. 2026', 'India'],
   pitch: 'AI agents, micro SaaS products and automation, built for clarity, scale and results.',
 }
 
@@ -42,14 +44,14 @@ export const values = {
 }
 
 export const facts: Fact[] = [
-  { kind: 'image', caption: 'Craft', value: '18', suffix: '+', note: 'Years across design, front-end and GenAI', hue: 215 },
+  { kind: 'image', caption: 'Craft', value: '18', suffix: '+', note: 'Years across design, front-end and GenAI', hue: 215, src: aiExperienceImg },
   { kind: 'disc', caption: 'In-house products', value: '3', note: 'Built, run and improved by the same team' },
-  { kind: 'image', caption: 'Markets', value: '2', note: 'India and international clients', hue: 30 },
+  { kind: 'image', caption: 'Worldwide projects', value: '10', suffix: '+', note: 'Studios worked with', hue: 30, src: studiosWorkedWithImg },
 ]
 
 export const products: Product[] = [
   {
-    slug: 'ai-market-mind', name: 'AI Market Mind', hue: 205, href: '#contact',
+    slug: 'ai-market-lens', name: 'AI Market Lens', hue: 205, href: '#contact',
     summary: 'B2B sales intelligence that reads social and map signals, scores accounts and pushes them to your CRM.',
   },
   {

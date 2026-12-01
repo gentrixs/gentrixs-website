@@ -23,7 +23,7 @@ const SAMPLE_DETAIL = {
 
 export const workItems: WorkItem[] = [
   {
-    slug: 'ai-market-mind', name: 'AI Market Mind', shot: 2, href: '/work/ai-market-mind',
+    slug: 'ai-market-lens', name: 'AI Market Lens', shot: 2, href: '/work/ai-market-lens',
     summary: 'Sales intelligence that reads social and map signals and pushes scored accounts to your CRM.',
     detail: {
       tagline: 'AI sales intelligence that finds, scores and delivers the right accounts to your CRM.',

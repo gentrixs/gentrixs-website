@@ -37,7 +37,7 @@ export const talkPanel = {
   formTitle: 'Project inquiry',
   facts: [
     { label: 'Reply time', value: 'Within one business day' },
-    { label: 'Based in', value: 'Coimbatore, India' },
+    { label: 'Based in', value: 'India' },
     { label: 'Email', value: contact.email },
   ],
 }
